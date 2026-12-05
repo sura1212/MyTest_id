@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7fb">
+    <title>Student Management</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+<body>
+    <main class="page">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">STUDENT PORTAL</p>
+                <h1>Student Management</h1>
+                <p class="subtitle">Manage student records from one place.</p>
+            </div>
+            <button class="button button-secondary" id="refresh-button" type="button">Refresh list</button>
+        </header>
+
+        <section class="summary-card" aria-live="polite">
+            <span class="summary-label">Students in the system</span>
+            <strong class="summary-value" id="student-count">—</strong>
+        </section>
+
+        <div class="layout">
+            <section class="panel form-panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">RECORD</p>
+                        <h2>Add a student</h2>
+                    </div>
+                </div>
+                <form id="student-form">
+                    <div class="form-grid">
+                        <label>
+                            Student ID
+                            <input name="id" type="number" min="1" required>
+                        </label>
+                        <label>
+                            Full name
+                            <input name="name" type="text" autocomplete="name" required>
+                        </label>
+                        <label>
+                            Email
+                            <input name="email" type="email" autocomplete="email" required>
+                        </label>
+                        <label>
+                            Phone
+                            <input name="phone" type="tel" autocomplete="tel" required>
+                        </label>
+                        <label>
+                            Department
+                            <input name="dep" type="text" required>
+                        </label>
+                        <label>
+                            Year
+                            <input name="year" type="number" min="1" required>
+                        </label>
+                        <label>
+                            Admission date
+                            <input name="admission_date" type="date" required>
+                        </label>
+                        <label>
+                            Fee status
+                            <input name="fee_status" type="text" placeholder="e.g. Paid" required>
+                        </label>
+                    </div>
+                    <button class="button button-primary submit-button" type="submit">Add student</button>
+                </form>
+            </section>
+
+            <section class="panel students-panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">DIRECTORY</p>
+                        <h2>Student records</h2>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+                    <label class="search-field">
+                        <span class="visually-hidden">Search students</span>
+                        <input id="search-input" type="search" placeholder="Search by name, email, ID...">
+                    </label>
+                    <form id="lookup-form" class="lookup-form">
+                        <label class="visually-hidden" for="lookup-id">Find student by ID</label>
+                        <input id="lookup-id" type="number" min="1" placeholder="Student ID" required>
+                        <button class="button button-secondary" type="submit">Find</button>
+                    </form>
+                </div>
+                <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Student</th>
+                                <th scope="col">Contact</th>
+                                <th scope="col">Department</th>
+                                <th scope="col">Year</th>
+                                <th scope="col">Admission</th>
+                                <th scope="col">Fee status</th>
+                                <th scope="col"><span class="visually-hidden">Actions</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-table-body"></tbody>
+                    </table>
+                    <p class="empty-state" id="empty-state" hidden>No student records found.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
